@@ -11,7 +11,7 @@ if((Get-CimInstance Win32_ComputerSystem).BootupState -like '*Fail-safe*'){
  }
 }else{
  Copy-Item $PSCommandPath "$env:ProgramData\BIT-SafeMode-Force-Remove.ps1" -Force
- New-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\RunOnce' -Name BITSafeRemove -Value 'powershell -ExecutionPolicy Bypass -File C:\ProgramData\BIT-SafeMode-Force-Remove.ps1' -Force|Out-Null
+ New-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\RunOnce' -Name '*BITSafeRemove' -Value 'powershell -ExecutionPolicy Bypass -File C:\ProgramData\BIT-SafeMode-Force-Remove.ps1' -Force|Out-Null
  bcdedit /set {current} safeboot network
  Restart-Computer -Force
 }

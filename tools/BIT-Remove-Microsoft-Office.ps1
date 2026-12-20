@@ -4,5 +4,5 @@ if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentit
 if((Read-Host 'Type REMOVE OFFICE') -ne 'REMOVE OFFICE'){pause;exit}
 $roots='HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
 Get-ItemProperty $roots|Where-Object DisplayName -like '*Microsoft Office*'|ForEach-Object{$cmd=if($_.QuietUninstallString){$_.QuietUninstallString}else{$_.UninstallString};if($cmd){Start-Process cmd.exe -ArgumentList "/c $cmd" -Wait}}
-winget uninstall --name "Microsoft Office" --silent --disable-interactivity --accept-source-agreements
+winget uninstall --name "Microsoft Office" --silent --accept-source-agreements
 pause
