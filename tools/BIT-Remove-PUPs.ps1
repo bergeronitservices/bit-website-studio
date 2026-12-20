@@ -3,7 +3,7 @@ if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentit
 # BIT Remove PUPs - run as Administrator, only with client permission
 # Targets scareware/PUPs and heavy duplicate antivirus. Does not delete personal files.
 $ErrorActionPreference='Continue'
-$targets='Win Tonic','Driver Tonic','Malware Crusher','WinTonic','Avast','AVG','McAfee','Norton','PC Cleaner','Driver Booster','Advanced SystemCare','Restoro','Reimage','TotalAV','SlimCleaner'
+$targets='Win Tonic','Driver Tonic','OfficeSuite','Malware Crusher','WinTonic','Avast','AVG','McAfee','Norton','PC Cleaner','Driver Booster','Advanced SystemCare','Restoro','Reimage','TotalAV','SlimCleaner'
 $roots='HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
 $apps=Get-ItemProperty $roots | Where-Object { $name=$_.DisplayName; $name -and ($targets | Where-Object { $name -like "*$_*" }) }
 if (-not $apps) { Write-Host 'No targeted PUP or duplicate antivirus found.' -ForegroundColor Green; pause; exit }

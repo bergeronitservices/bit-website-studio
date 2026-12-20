@@ -1,7 +1,7 @@
 # Self-elevate
 if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){Start-Process powershell -Verb RunAs -ArgumentList "-ExecutionPolicy Bypass -File `"$PSCommandPath`""; exit}
 # BIT Bloat Analyze and Remove - run as Administrator, client permission
-$targets='Win Tonic','Driver Tonic','Malware Crusher','Avast','AVG','McAfee','Norton','Driver Booster','Advanced SystemCare','Restoro','Reimage','TotalAV','SlimCleaner','PC Cleaner','CCleaner','IObit','Driver Easy','Outbyte','Systweak'
+$targets='Win Tonic','Driver Tonic','OfficeSuite','Malware Crusher','Avast','AVG','McAfee','Norton','Driver Booster','Advanced SystemCare','Restoro','Reimage','TotalAV','SlimCleaner','PC Cleaner','CCleaner','IObit','Driver Easy','Outbyte','Systweak'
 $roots='HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
 $apps=Get-ItemProperty $roots | Where-Object DisplayName | Sort-Object DisplayName
 Write-Host 'Installed apps:' -ForegroundColor Cyan; $apps | Select-Object DisplayName,DisplayVersion,Publisher | Format-Table -AutoSize
