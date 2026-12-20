@@ -257,6 +257,13 @@ input::placeholder,textarea::placeholder{color:#6b543a;opacity:1}
 input[type="date"],input[type="time"]{color-scheme:light;color:#241407}
 input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
 .search{background:#fff7e8;color:#241407}
+
+/* Logo containment QA, Tyler 2026-12-20: logo fully inside borders/rules with safe padding, no overlap/crop */
+.hero{padding-top:clamp(1.5rem,4vw,2.75rem)}
+.brand-row{padding:14px}
+.logo-seal{box-sizing:border-box;padding:12px;margin:8px;overflow:hidden}
+.logo-seal img{box-sizing:border-box;object-fit:contain}
+@media(max-width:360px){.brand-row{padding:10px}.hero .actions{gap:.45rem}.hero .actions .btn{min-width:0;padding:.8rem .35rem;font-size:.92rem}}
 </style></head>
 <body data-dna="chalkboard"><a class="skip" href="#main">Skip to content</a>
 <div class="banner">Concept preview by Bergeron IT Services. Not official. Owner confirms details before launch.</div>

@@ -91,6 +91,11 @@ h1 .gold{background:linear-gradient(100deg,#b9821e,#f4cf72 45%,#c9932b 70%,#e8b3
 .portfolio-body p{color:var(--muted)}.portfolio-body ul{margin:18px 0 24px;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted)}
 .portfolio-body li{padding-left:26px;position:relative}.portfolio-body li::before{content:"";position:absolute;left:0;top:.42em;width:11px;height:11px;border-radius:3px;background:var(--gold)}
 @media(max-width:900px){.portfolio{grid-template-columns:1fr}.portfolio-media{min-height:280px}}
+
+/* Logo containment QA, Tyler 2026-12-20: portfolio logo inside card border with safe padding */
+.portfolio-media{overflow:hidden}
+.portfolio-logo{left:30px;bottom:30px;width:118px;height:118px;box-sizing:border-box;padding:10px;object-fit:contain;border-radius:50%;background:rgba(13,9,6,.82)}
+@media(max-width:520px){.portfolio-logo{left:24px;bottom:24px;width:104px;height:104px;padding:9px}}
 </style></head><body>
 <a class="skip" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Skip to content</a>
 <header><div class="wrap bar">
