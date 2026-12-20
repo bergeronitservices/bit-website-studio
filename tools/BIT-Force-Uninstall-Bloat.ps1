@@ -11,7 +11,7 @@ foreach($t in $targets){
  Get-Process|Where-Object{$_.Path -like "*$t*" -or $_.ProcessName -like "*$t*"}|Stop-Process -Force -EA SilentlyContinue
  Get-Service|Where-Object{$_.Name -like "*$t*" -or $_.DisplayName -like "*$t*"}|ForEach-Object{Stop-Service $_.Name -Force -EA SilentlyContinue; sc.exe delete $_.Name|Out-Null}
  Get-ScheduledTask|Where-Object{$_.TaskName -like "*$t*" -or $_.TaskPath -like "*$t*"}|Unregister-ScheduledTask -Confirm:$false -EA SilentlyContinue
- if(Get-Command winget -EA SilentlyContinue){winget uninstall --name "$t" --silent --force --disable-interactivity --accept-source-agreements}
+ if(Get-Command winget -EA SilentlyContinue){winget uninstall --name "$t" --silent --disable-interactivity --accept-source-agreements}
 }
 foreach($app in $apps){$cmd=if($app.QuietUninstallString){$app.QuietUninstallString}else{$app.UninstallString};if($cmd){Start-Process cmd.exe -ArgumentList "/c $cmd" -Wait -EA SilentlyContinue}}
 foreach($t in $targets){
