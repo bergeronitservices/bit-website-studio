@@ -1,7 +1,7 @@
 # Self-elevate
 if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){Start-Process powershell -Verb RunAs -ArgumentList "-ExecutionPolicy Bypass -File `"$PSCommandPath`""; exit}
 # BIT Force Uninstall Bloat - Revo-style leftover cleanup, client permission
-$targets='Win Tonic','Malware Crusher','Avast','AVG','McAfee','Norton','Driver Booster','Advanced SystemCare','Restoro','Reimage','TotalAV','SlimCleaner','PC Cleaner','IObit','Driver Easy','Outbyte','Systweak'
+$targets='Win Tonic','Driver Tonic','Malware Crusher','Avast','AVG','McAfee','Norton','Driver Booster','Advanced SystemCare','Restoro','Reimage','TotalAV','SlimCleaner','PC Cleaner','IObit','Driver Easy','Outbyte','Systweak'
 $roots='HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
 $apps=Get-ItemProperty $roots | Where-Object { $n=$_.DisplayName; $n -and ($targets|Where-Object{$n -like "*$_*"}) }
 $apps|Select DisplayName,Publisher,InstallLocation|Format-Table -AutoSize
@@ -20,3 +20,6 @@ foreach($t in $targets){
 Write-Host 'Force removal done. Restart, then Defender scan.' -ForegroundColor Green; pause
 # Post-reboot Defender scan
 New-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\RunOnce' -Name BITPostReboot -Value 'powershell -ExecutionPolicy Bypass -Command "Update-MpSignature; Start-MpScan -ScanType QuickScan"' -Force | Out-Null
+
+# Official Avast Clear if Avast remains
+if(Get-ItemProperty $roots -EA SilentlyContinue | Where-Object DisplayName -like '*Avast*'){Invoke-WebRequest 'https://files.avast.com/iavs9x/avastclear.exe' -OutFile "$env:USERPROFILE\Desktop\avastclear.exe"; Start-Process "$env:USERPROFILE\Desktop\avastclear.exe" -Verb RunAs}
