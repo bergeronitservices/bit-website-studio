@@ -293,6 +293,34 @@ html,body{overflow-x:hidden}
  .brand-name h1{font-size:2.35rem}
  .new-logo-label{font-size:.62rem}
 }
+
+/* Form containment, Tyler 2026-12-20: iOS date/time intrinsic width must
+   never push a field past the card border. Grid children shrink, every
+   control is border-box at 100% of its label, capped at the card padding. */
+.board{box-sizing:border-box;max-width:100%}
+form,.formgrid,label{min-width:0;max-width:100%}
+.formgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+input,select,textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0}
+input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;text-align:left}
+input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:left;min-height:1.4em;margin:0}
+input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit{padding:0}
+@media(max-width:640px){.formgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Bigger prominent logo, Tyler 2026-12-20: tight art fills frame, contained, headline sized to clear photo */
+.logo-stack{width:clamp(230px,20vw,264px)}
+.logo-seal{padding:0!important}
+.logo-seal img{box-shadow:0 0 0 2px rgba(201,168,106,.75),0 20px 48px rgba(0,0,0,.65)}
+.brand-name h1{font-size:clamp(3.4rem,5.4vw,4.6rem);white-space:normal}
+@media(max-width:760px){
+ .logo-stack{width:clamp(132px,38vw,148px)}
+ .brand-row{gap:.55rem}
+ .brand-name h1{font-size:clamp(2.65rem,12.5vw,3.2rem)}
+}
+@media(max-width:360px){
+ .logo-stack{width:118px}
+ .brand-name h1{font-size:2.15rem}
+ .brand-name .tagline{font-size:.95rem}
+}
 </style></head>
 <body data-dna="chalkboard"><a class="skip" href="#main">Skip to content</a>
 <div class="banner">Concept preview by Bergeron IT Services. Not official. Owner confirms details before launch.</div>
