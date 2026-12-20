@@ -1,3 +1,5 @@
+# Self-elevate
+if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){Start-Process powershell -Verb RunAs -ArgumentList "-ExecutionPolicy Bypass -File `"$PSCommandPath`""; exit}
 # BIT Remove PUPs - run as Administrator, only with client permission
 # Targets scareware/PUPs and heavy duplicate antivirus. Does not delete personal files.
 $ErrorActionPreference='Continue'

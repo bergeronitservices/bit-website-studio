@@ -1,3 +1,5 @@
+# Self-elevate
+if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){Start-Process powershell -Verb RunAs -ArgumentList "-ExecutionPolicy Bypass -File `"$PSCommandPath`""; exit}
 # BIT Bloatynosy Launch - downloads official portable build and opens it
 $ErrorActionPreference='Stop'
 $release=Invoke-RestMethod 'https://api.github.com/repos/builtbybel/Bloatynosy/releases/latest'

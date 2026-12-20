@@ -1,3 +1,5 @@
+# Self-elevate
+if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){Start-Process powershell -Verb RunAs -ArgumentList "-ExecutionPolicy Bypass -File `"$PSCommandPath`""; exit}
 # BIT Remote Support Install - RustDesk, run as Administrator
 # Install only with client permission. Save the ID and password shown at the end.
 $ErrorActionPreference='Stop'

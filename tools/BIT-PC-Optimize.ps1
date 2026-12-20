@@ -1,3 +1,5 @@
+# Self-elevate
+if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){Start-Process powershell -Verb RunAs -ArgumentList "-ExecutionPolicy Bypass -File `"$PSCommandPath`""; exit}
 # BIT PC Optimize - run as Administrator
 # Safe tune-up: restore point, cleanup, power, visuals, startup bloat, repair scan.
 # Does not delete personal files.

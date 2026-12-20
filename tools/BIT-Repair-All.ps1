@@ -1,3 +1,5 @@
+# Self-elevate
+if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){Start-Process powershell -Verb RunAs -ArgumentList "-ExecutionPolicy Bypass -File `"$PSCommandPath`""; exit}
 # BIT Repair All - run as Administrator, client permission required
 # Efficient order: backup, restore point, PUP removal, Defender quick scan, schedule chkdsk
 $ErrorActionPreference='Continue'

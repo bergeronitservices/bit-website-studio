@@ -1,3 +1,5 @@
+# Self-elevate
+if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){Start-Process powershell -Verb RunAs -ArgumentList "-ExecutionPolicy Bypass -File `"$PSCommandPath`""; exit}
 # BIT MEGA Backup Setup
 # Client creates and owns the account. Client enters email/password and saves recovery key.
 Write-Host 'Opening MEGA signup. Use client email. Client sets password.' -ForegroundColor Cyan
