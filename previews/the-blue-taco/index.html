@@ -249,6 +249,14 @@ nav{gap:.5rem}
  #langToggle{min-width:40px;padding:.3rem .35rem}
  nav .call{font-size:.64rem;padding:.45rem .45rem}
 }
+
+/* Visible form inputs, Tyler 2026-12-20: light fields, dark text/icons */
+:root{color-scheme:dark}
+input,select,textarea{color-scheme:light;background:#fff7e8;color:#241407;border-color:#c9a86a}
+input::placeholder,textarea::placeholder{color:#6b543a;opacity:1}
+input[type="date"],input[type="time"]{color-scheme:light;color:#241407}
+input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
+.search{background:#fff7e8;color:#241407}
 </style></head>
 <body data-dna="chalkboard"><a class="skip" href="#main">Skip to content</a>
 <div class="banner">Concept preview by Bergeron IT Services. Not official. Owner confirms details before launch.</div>
