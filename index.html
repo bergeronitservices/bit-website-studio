@@ -188,6 +188,31 @@ footer{padding:36px 0 64px}.foot{gap:24px}.powered{margin-top:26px;padding-top:1
 .portfolio-body{background:linear-gradient(160deg,#17181c,#101114)}
 footer{background:#0a0b0d}
 @media(max-width:900px){.hero{background:radial-gradient(520px 340px at 0% 0%,rgba(201,169,110,.20),transparent 62%),linear-gradient(180deg,#101114,#0D0E10 72%)}.hero::after{width:170px;height:170px;right:-55px;bottom:-55px;opacity:.12}}
+
+/* Ultra compact pass, Tyler 2026-12-20: no dead space, side-by-side CTAs */
+.hero-grid{padding:34px 0 30px;gap:28px}
+h1{font-size:clamp(2rem,4.4vw,3.3rem);margin:10px 0 9px}
+.lede{margin-bottom:14px;font-size:.98rem}
+.price-line{margin-bottom:12px;gap:8px}.price-box{padding:8px 12px;border-radius:12px}.price-box b{font-size:1.15rem}.price-box span{font-size:.72rem}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:520px}
+.cta-row .btn{width:100%;min-height:44px;padding:10px 8px;font-size:.9rem;white-space:nowrap}
+.hero-note{margin-top:10px;font-size:.84rem;line-height:1.45;max-width:520px}
+section{padding:30px 0}.sec-head{margin-bottom:16px}h2{font-size:clamp(1.45rem,3vw,2.1rem);margin:6px 0 7px}
+.panel{padding:17px}.panel ul{gap:7px;margin-top:11px}
+.row{padding:12px 4px}.steps{gap:10px}.step{padding:14px}
+.marquee{padding:8px 0}footer{padding:26px 0 48px}
+@media(max-width:900px){.hero-grid{padding:20px 0 18px;gap:16px}.device-zone{margin-top:0}}
+@media(max-width:560px){
+ .hero-grid{padding:16px 0 16px;gap:14px}h1{font-size:1.82rem;margin:9px 0 8px}.lede{font-size:.93rem;margin-bottom:11px;line-height:1.5}
+ .price-line{gap:6px;margin-bottom:10px}.price-box{padding:7px 8px}.price-box b{font-size:.98rem}.price-box span{font-size:.64rem}
+ .cta-row{gap:8px;max-width:none}.cta-row .btn{min-height:42px;font-size:.86rem;padding:9px 4px}
+ .hero-note{margin-top:9px;font-size:.8rem}
+ section{padding:24px 0}.sec-head{margin-bottom:13px}h2{font-size:1.38rem}
+ .pv-photo{height:150px}.device.phone .pv-photo{height:168px}.pv-body{padding:11px}
+ .panel{padding:14px}.row{padding:10px 2px}.step{padding:12px}
+ .portfolio-media{min-height:190px}.portfolio-body{padding:16px}
+}
+@media(max-width:380px){.steps{grid-template-columns:1fr 1fr}.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:1.3rem}.cta-row .btn{font-size:.8rem}}
 </style></head><body>
 <a class="skip" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Skip to content</a>
 <header><div class="wrap bar">
@@ -207,8 +232,8 @@ footer{background:#0a0b0d}
 <div class="price-box"><b>$29<small style="font-size:1rem">/mo</small></b><span data-en="care and updates" data-es="cuidado y cambios">care and updates</span></div>
 <div class="price-box"><b data-en="Yours" data-es="Suyo">Yours</b><span data-en="domain in your name" data-es="dominio a su nombre">domain in your name</span></div>
 </div>
-<div class="cta-row"><a class="btn primary" href="#request" data-en="Start my website" data-es="Empezar mi sitio">Start my website</a><a class="btn" href="#studio" data-en="See sample styles" data-es="Ver estilos de muestra">See sample styles</a></div>
-<p class="hero-note" data-en="50/50, written contract. First Growth month free." data-es="50/50, contrato escrito. Primer mes Growth gratis.">50/50, written contract. First Growth month free.</p>
+<div class="cta-row"><a class="btn primary" href="#request" data-en="Start my website" data-es="Empezar mi sitio">Start my website</a><a class="btn" href="#studio" data-en="See samples" data-es="Ver muestras">See samples</a></div>
+<p class="hero-note" data-en="Half to start, half at launch. Written contract. First care month free. Customizable." data-es="Mitad para empezar, mitad al lanzar. Contrato escrito. Primer mes de cuidado gratis. Personalizable.">Half to start, half at launch. Written contract. First care month free. Customizable.</p>
 </div>
 <div class="device-zone" id="studio">
 <div class="device" id="device"><div class="screen">
