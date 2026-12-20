@@ -215,6 +215,21 @@ body{font-size:17px;line-height:1.55}
 .logo-seal img{border:0;box-shadow:none;filter:none}
 .brand-name h1{font-size:clamp(3.6rem,8vw,6.2rem)}
 @media(max-width:760px){.hero{padding:.55rem 0 1rem}.brand-name h1{font-size:clamp(3.1rem,14.5vw,4.3rem)}}
+
+/* Muted tan-gold gradient text, logo serif, Tyler 2026-12-20 */
+:root{--gold-grad:linear-gradient(180deg,#f3e5cf 0%,#e6cf9f 48%,#c9a86a 100%);--blue-grad:linear-gradient(180deg,#a8d2ee 0%,#7db8dd 55%,#5ea4cf 100%)}
+h1,h2,h3,nav .logo,.eyebrow,.tagline,.btn,.chip,.call,.bubble b,.dish-card figcaption b,summary{font-family:var(--display)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+ h2,h3,nav .logo,.eyebrow,.tagline,.bubble b,.dish-card figcaption b,summary{
+  color:#e6cf9f;background-image:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+ .brand-name h1{color:#7db8dd;background-image:var(--blue-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+ .btn,.chip,.call{color:#e6cf9f;background-image:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+}
+.btn.primary{background-color:#241407;background-image:none;-webkit-text-fill-color:#e6cf9f;color:#e6cf9f;border-color:#c9a86a}.call{border-color:#c9a86a}
+.btn.primary:hover,.call:hover{background-color:#33200d}
+@media (forced-colors:active){
+ h1,h2,h3,nav .logo,.eyebrow,.tagline,.btn,.chip,.call,.bubble b,.dish-card figcaption b,summary{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}
+}
 </style></head>
 <body data-dna="chalkboard"><a class="skip" href="#main">Skip to content</a>
 <div class="banner">Concept preview by Bergeron IT Services. Not official. Owner confirms details before launch.</div>
