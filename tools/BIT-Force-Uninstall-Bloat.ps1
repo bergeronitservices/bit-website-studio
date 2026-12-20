@@ -18,3 +18,5 @@ foreach($t in $targets){
  Get-ChildItem "$env:PUBLIC\Desktop","$env:USERPROFILE\Desktop" -Filter "*$t*.lnk" -EA SilentlyContinue|Remove-Item -Force
 }
 Write-Host 'Force removal done. Restart, then Defender scan.' -ForegroundColor Green; pause
+# Post-reboot Defender scan
+New-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\RunOnce' -Name BITPostReboot -Value 'powershell -ExecutionPolicy Bypass -Command "Update-MpSignature; Start-MpScan -ScanType QuickScan"' -Force | Out-Null
