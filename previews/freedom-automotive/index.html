@@ -36,11 +36,11 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.5rem;p
 a[href^="tel:"]{white-space:nowrap}
 .wrap{max-width:1120px;margin:auto;padding:0 1rem}
 .hero{padding:1rem 0 1.4rem}
-.logo-card{background:linear-gradient(160deg,#1b3049,var(--navy2));border:1px solid var(--navy2);border-radius:10px;padding:1.05rem 1rem .8rem;box-shadow:0 10px 26px rgba(15,29,48,.22);margin:0}
+.logo-card{background:radial-gradient(120% 150% at 22% 0%,#33567d 0%,#162f4d 48%,#0a1c30 100%);border:1px solid var(--navy2);border-radius:10px;padding:1.05rem 1rem .8rem;box-shadow:0 10px 26px rgba(15,29,48,.22);margin:0}
 .logo-lockup{display:flex;align-items:center;justify-content:center;gap:.85rem;margin:0}
-.logo-lockup svg{width:62px;height:62px;flex:0 0 auto}
+.logo-lockup svg{width:96px;height:96px;flex:0 0 auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
 .logo-words{min-width:0}
-.logo-words .freedom{display:block;font-family:var(--display);font-weight:700;font-size:2.15rem;line-height:1;letter-spacing:.05em;color:var(--cream);white-space:nowrap}
+.logo-words .freedom{display:block;font-family:var(--display);font-weight:700;font-size:2.15rem;line-height:1;letter-spacing:.05em;color:var(--cream);white-space:nowrap;text-shadow:0 2px 0 #7d8fa3,0 4px 10px rgba(0,0,0,.55)}
 .logo-words .automotive{display:block;font-family:var(--display);font-weight:600;font-size:.92rem;line-height:1.25;letter-spacing:.44em;color:var(--redlight);white-space:nowrap;margin-top:.28rem}
 .logo-rule{height:2px;background:var(--red);margin:.85rem auto .55rem;max-width:340px}
 .logo-caption{text-align:center;color:#d9d0ba;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin:0;line-height:1.4}
@@ -103,7 +103,7 @@ details p{margin:.2rem 0 .35rem;color:var(--muted)}
 .offer li::before{content:"";position:absolute;left:0;top:.42em;width:.55rem;height:.55rem;background:var(--red);border-radius:1px;transform:rotate(45deg)}
 .offer .call-line{margin:0 0 .55rem;font-weight:700}
 .btn.cream{background:var(--cream);border-color:var(--cream);color:var(--navy2)}
-.btn.ghost-cream{background:transparent;border-color:var(--cream);color:var(--cream)}
+.btn.ghost-cream{background:transparent;border-color:var(--navy);color:var(--navy)}
 footer{border-top:1px solid var(--line);padding:1.1rem 0 5.2rem;color:var(--muted);font-size:.86rem;line-height:1.55}
 footer p{margin:0}
 .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--navy2);border-top:1px solid rgba(247,241,226,.25)}
@@ -117,7 +117,7 @@ dialog button{min-height:44px;border-radius:999px;border:2px solid #fff;backgrou
 @media(max-width:360px){
   .brand b{font-size:.88rem}
   .call{font-size:.8rem;padding:.55rem .6rem}
-  .logo-lockup svg{width:52px;height:52px}
+  .logo-lockup svg{width:78px;height:78px}
   .logo-words .freedom{font-size:1.82rem}
   .logo-words .automotive{font-size:.8rem;letter-spacing:.38em}
   .btn{font-size:.9rem}
@@ -152,7 +152,7 @@ dialog button{min-height:44px;border-radius:999px;border:2px solid #fff;backgrou
 <div class="banner">Concept preview by Bergeron IT Services. Not official. Remove on request.</div>
 <nav aria-label="Main">
   <a class="brand logo" href="#main" aria-label="Freedom Automotive, Shorewood, Illinois">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#16283f"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#f7f1e2" stroke-width="2"/><path d="M32 14l4.6 10.2 11.1 1.2-8.2 7.5 2.3 10.9L32 38.3l-9.8 5.5 2.3-10.9-8.2-7.5 11.1-1.2z" fill="#f7f1e2"/><path d="M14 47h36" stroke="#c22a20" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="faMini" cx="35%" cy="25%" r="85%"><stop offset="0%" stop-color="#3d618c"/><stop offset="100%" stop-color="#081627"/></radialGradient><linearGradient id="faMiniChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#8296a9"/><stop offset="100%" stop-color="#eef4f9"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#faMiniChrome)"/><circle cx="32" cy="32" r="26" fill="url(#faMini)"/><path d="M32 14l4.6 10.2 11.1 1.2-8.2 7.5 2.3 10.9L32 38.3l-9.8 5.5 2.3-10.9-8.2-7.5 11.1-1.2z" fill="url(#faMiniChrome)"/><path d="M14 47h36" stroke="#c22a20" stroke-width="4" stroke-linecap="round"/><ellipse cx="23" cy="18" rx="12" ry="5" fill="#fff" opacity=".3" transform="rotate(-24 23 18)"/></svg>
     <span><b><span>Freedom</span> <span>Automotive</span></b><small>Shorewood, Illinois</small></span>
   </a>
   <button type="button" id="langToggle" aria-label="ES, Cambiar a español">ES</button>
@@ -163,7 +163,25 @@ dialog button{min-height:44px;border-radius:999px;border:2px solid #fff;backgrou
   <div>
     <figure class="logo-card">
       <h1 class="logo-lockup">
-        <svg viewBox="0 0 64 64" role="img" aria-label="Freedom Automotive logo mark"><circle cx="32" cy="32" r="29" fill="none" stroke="#f7f1e2" stroke-width="2.5"/><path d="M32 13l4.8 10.6 11.5 1.3-8.5 7.8 2.4 11.3L32 38.3l-10.2 5.7 2.4-11.3-8.5-7.8 11.5-1.3z" fill="#f7f1e2"/><path d="M13 48h38" stroke="#c22a20" stroke-width="4" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 120 120" role="img" aria-label="Freedom Automotive chrome star badge logo"><defs>
+<radialGradient id="faEnamel" cx="35%" cy="28%" r="80%"><stop offset="0%" stop-color="#3d618c"/><stop offset="45%" stop-color="#162f4d"/><stop offset="100%" stop-color="#081627"/></radialGradient>
+<linearGradient id="faChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="28%" stop-color="#c9d4df"/><stop offset="52%" stop-color="#5f7184"/><stop offset="55%" stop-color="#eef4f9"/><stop offset="100%" stop-color="#8296a9"/></linearGradient>
+<linearGradient id="faGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="45%" stop-color="#d9a441"/><stop offset="100%" stop-color="#8a5a12"/></linearGradient>
+<linearGradient id="faRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff7a68"/><stop offset="50%" stop-color="#c22a20"/><stop offset="100%" stop-color="#6e0f0a"/></linearGradient>
+<filter id="faShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".55"/></filter></defs>
+<g filter="url(#faShadow)">
+<path d="M8 74 L34 62 L34 84 L10 88 Z M112 74 L86 62 L86 84 L110 88 Z" fill="url(#faChrome)" stroke="#31465c" stroke-width="1.5"/>
+<path d="M12 78h20M88 78h20" stroke="#8e1b13" stroke-width="3"/>
+<circle cx="60" cy="60" r="50" fill="url(#faChrome)"/>
+<circle cx="60" cy="60" r="44" fill="url(#faEnamel)" stroke="#0a1a2c" stroke-width="1.5"/>
+<circle cx="60" cy="60" r="39" fill="none" stroke="url(#faGold)" stroke-width="2"/>
+<g fill="url(#faGold)"><circle cx="60" cy="17" r="2.2"/><circle cx="60" cy="103" r="2.2"/><circle cx="17" cy="60" r="2.2"/><circle cx="103" cy="60" r="2.2"/></g>
+<path d="M60 27l7.6 17.4 18.9 1.9-14.1 12.7 4 18.6L60 68.1l-16.4 9.5 4-18.6-14.1-12.7 18.9-1.9z" fill="#071627" opacity=".65" transform="translate(0 3)"/>
+<path d="M60 27l7.6 17.4 18.9 1.9-14.1 12.7 4 18.6L60 68.1l-16.4 9.5 4-18.6-14.1-12.7 18.9-1.9z" fill="url(#faChrome)" stroke="#f8fbff" stroke-width="1.2"/>
+<path d="M60 27l7.6 17.4L60 68.1z" fill="#ffffff" opacity=".55"/>
+<path d="M28 88 Q60 76 92 88 L88 99 Q60 89 32 99Z" fill="url(#faRed)" stroke="#ffd9d2" stroke-width="1"/>
+<ellipse cx="42" cy="34" rx="24" ry="11" fill="#fff" opacity=".20" transform="rotate(-24 42 34)"/>
+</g></svg>
         <span class="logo-words"><span class="freedom">FREEDOM</span><span class="automotive">AUTOMOTIVE</span></span>
       </h1>
       <div class="logo-rule" aria-hidden="true"></div>

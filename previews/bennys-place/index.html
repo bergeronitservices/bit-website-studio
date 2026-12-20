@@ -35,7 +35,7 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 .wordmark em{font-style:normal;color:var(--red)}
 .tagpill{background:var(--red);color:#fff;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(.66rem,3vw,.82rem);padding:.42rem 1rem .42rem 1.22rem;border-radius:999px}
 .logocap{display:flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.8rem;font-style:italic;margin-top:.1rem}
-.logocap::before,.logocap::after{content:"";width:34px;height:1px;background:var(--line)}
+.logocap::before,.logocap::after{content:none}
 h1{font-family:var(--display);font-size:clamp(1.65rem,6.8vw,2.9rem);line-height:1.05;margin:1rem auto .45rem;max-width:22ch;text-wrap:balance}
 .lede{color:var(--muted);max-width:44rem;margin:0 auto;font-size:1.02rem}
 .open{font-weight:800;margin:.7rem 0 0;font-size:.95rem}
@@ -107,14 +107,44 @@ footer{border-top:1px solid var(--line);padding:1.2rem 0 6.2rem;color:var(--mute
 <div class="banner">Concept preview by Bergeron IT Services. Not official. Owner confirms details before launch.</div>
 <nav aria-label="Main">
 <a class="brand logo" href="#main">
-<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fffdf4" stroke="#8e2434" stroke-width="4"/><circle cx="50" cy="50" r="39" fill="none" stroke="#2f6b33" stroke-width="1.6"/><text x="50" y="66" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="46" fill="#8e2434">B</text></svg>
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs>
+<radialGradient id="bnEnamel" cx="35%" cy="25%" r="85%"><stop offset="0%" stop-color="#b83a4e"/><stop offset="55%" stop-color="#8e2434"/><stop offset="100%" stop-color="#420a14"/></radialGradient>
+<linearGradient id="bnGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="45%" stop-color="#d9a441"/><stop offset="100%" stop-color="#8a5a12"/></linearGradient>
+<filter id="bnShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#2a0a10" flood-opacity=".5"/></filter></defs>
+<g filter="url(#bnShadow)">
+<circle cx="60" cy="60" r="56" fill="url(#bnGold)"/>
+<circle cx="60" cy="60" r="50" fill="url(#bnEnamel)" stroke="#2c050c" stroke-width="1.5"/>
+<circle cx="60" cy="60" r="44" fill="#fff8e8"/>
+<circle cx="60" cy="60" r="44" fill="none" stroke="#2f6b33" stroke-width="1.6" stroke-dasharray="3 4"/>
+<g stroke="url(#bnGold)" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M24 88 Q16 60 28 34"/><path d="M96 88 Q104 60 92 34"/></g>
+<g fill="#2f6b33"><ellipse cx="25" cy="72" rx="6" ry="3" transform="rotate(-50 25 72)"/><ellipse cx="26" cy="52" rx="6" ry="3" transform="rotate(-65 26 52)"/><ellipse cx="95" cy="72" rx="6" ry="3" transform="rotate(50 95 72)"/><ellipse cx="94" cy="52" rx="6" ry="3" transform="rotate(65 94 52)"/></g>
+<text x="60" y="83" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="58" fill="#420a14" opacity=".35">B</text>
+<text x="60" y="80" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="58" fill="url(#bnEnamel)">B</text>
+<circle cx="60" cy="20" r="3" fill="url(#bnGold)"/><circle cx="60" cy="100" r="3" fill="url(#bnGold)"/>
+<ellipse cx="42" cy="30" rx="24" ry="10" fill="#fff" opacity=".28" transform="rotate(-24 42 30)"/>
+</g></svg>
 <span><b>Benny’s Place</b><small>Oswego, Illinois</small></span></a>
 <span class="navright"><button type="button" id="langToggle" class="chip" aria-label="ES, Cambiar a español">ES</button><a class="call" href="tel:+16305543966" aria-label="Call Benny’s Place at (630) 554-3966">(630) 554-3966</a></span>
 </nav>
 <main id="main">
 <header class="hero"><div class="wrap">
 <div class="lockup" aria-hidden="true">
-<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fffdf4" stroke="#8e2434" stroke-width="4"/><circle cx="50" cy="50" r="39" fill="none" stroke="#2f6b33" stroke-width="1.6"/><circle cx="50" cy="14" r="2.4" fill="#f5b301"/><circle cx="50" cy="86" r="2.4" fill="#f5b301"/><text x="50" y="67" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="48" fill="#8e2434">B</text></svg>
+<svg viewBox="0 0 120 120"><defs>
+<radialGradient id="bn2Enamel" cx="35%" cy="25%" r="85%"><stop offset="0%" stop-color="#b83a4e"/><stop offset="55%" stop-color="#8e2434"/><stop offset="100%" stop-color="#420a14"/></radialGradient>
+<linearGradient id="bn2Gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="45%" stop-color="#d9a441"/><stop offset="100%" stop-color="#8a5a12"/></linearGradient>
+<filter id="bn2Shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#2a0a10" flood-opacity=".5"/></filter></defs>
+<g filter="url(#bn2Shadow)">
+<circle cx="60" cy="60" r="56" fill="url(#bn2Gold)"/>
+<circle cx="60" cy="60" r="50" fill="url(#bn2Enamel)" stroke="#2c050c" stroke-width="1.5"/>
+<circle cx="60" cy="60" r="44" fill="#fff8e8"/>
+<circle cx="60" cy="60" r="44" fill="none" stroke="#2f6b33" stroke-width="1.6" stroke-dasharray="3 4"/>
+<g stroke="url(#bn2Gold)" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M24 88 Q16 60 28 34"/><path d="M96 88 Q104 60 92 34"/></g>
+<g fill="#2f6b33"><ellipse cx="25" cy="72" rx="6" ry="3" transform="rotate(-50 25 72)"/><ellipse cx="26" cy="52" rx="6" ry="3" transform="rotate(-65 26 52)"/><ellipse cx="95" cy="72" rx="6" ry="3" transform="rotate(50 95 72)"/><ellipse cx="94" cy="52" rx="6" ry="3" transform="rotate(65 94 52)"/></g>
+<text x="60" y="83" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="58" fill="#420a14" opacity=".35">B</text>
+<text x="60" y="80" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="58" fill="url(#bn2Enamel)">B</text>
+<circle cx="60" cy="20" r="3" fill="url(#bn2Gold)"/><circle cx="60" cy="100" r="3" fill="url(#bn2Gold)"/>
+<ellipse cx="42" cy="30" rx="24" ry="10" fill="#fff" opacity=".28" transform="rotate(-24 42 30)"/>
+</g></svg>
 <div class="wordmark">Benny’s <em>Place</em></div>
 <div class="tagpill">Breakfast &amp; Lunch</div>
 <div class="logocap">Brand new designed logo</div>
