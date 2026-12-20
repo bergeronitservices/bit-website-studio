@@ -15,3 +15,7 @@ foreach ($app in $apps) {
 }
 Write-Host 'Done. Restart, then run BIT Security Scan so Defender takes over.' -ForegroundColor Green
 pause
+# Force-clean blocked Win Tonic uninstaller leftovers
+Get-Process | Where-Object {$_.Path -like '*Win Tonic*'} | Stop-Process -Force -ErrorAction SilentlyContinue
+Remove-Item 'C:\Program Files\Win Tonic','C:\Program Files (x86)\Win Tonic' -Recurse -Force -ErrorAction SilentlyContinue
+Get-ScheduledTask | Where-Object {$_.TaskName -like '*Win Tonic*' -or $_.TaskPath -like '*Win Tonic*'} | Unregister-ScheduledTask -Confirm:$false -ErrorAction SilentlyContinue
