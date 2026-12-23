@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /previews/
+Disallow: /tools/
+Disallow: /t/
+
 Sitemap: https://bergeronitservices.com/sitemap.xml
